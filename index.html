@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Creator Zone BD</title>
+
+<style>
+
+/* RESET */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:#f1f5f9;
+color:#111827;
+}
+
+/* HEADER */
+
+header{
+background:#0f172a;
+padding:14px 5%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+color:white;
+}
+
+.logo span{
+color:#f97316;
+}
+
+nav{
+display:flex;
+gap:15px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+font-size:14px;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#f97316;
+}
+
+/* HERO */
+
+.hero{
+height:42vh;
+
+background:
+linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),
+url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=1600&auto=format&fit=crop');
+
+background-size:cover;
+background-position:center;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+text-align:center;
+padding:20px;
+color:white;
+}
+
+.hero h1{
+font-size:38px;
+margin-bottom:12px;
+}
+
+.hero p{
+font-size:16px;
+max-width:700px;
+line-height:1.7;
+}
+
+/* NOTICE */
+
+.notice{
+background:#facc15;
+padding:12px;
+text-align:center;
+font-weight:bold;
+font-size:14px;
+}
+
+/* TITLE */
+
+.title{
+text-align:center;
+font-size:30px;
+margin:20px 0;
+}
+
+/* PRODUCTS */
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px;
+padding:15px;
+}
+
+.card{
+background:white;
+border-radius:14px;
+overflow:hidden;
+box-shadow:0 3px 10px rgba(0,0,0,.08);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-4px);
+}
+
+.product-slider{
+display:flex;
+overflow-x:auto;
+scroll-snap-type:x mandatory;
+scroll-behavior:smooth;
+scrollbar-width:none;
+}
+
+.product-slider::-webkit-scrollbar{
+display:none;
+}
+
+.product-slider img{
+width:100%;
+min-width:100%;
+height:220px;
+object-fit:contain;
+scroll-snap-align:center;
+background:white;
+padding:10px;
+}
+
+.card-content{
+padding:12px;
+}
+
+.badge{
+display:inline-block;
+background:#16a34a;
+color:white;
+padding:5px 10px;
+border-radius:6px;
+font-size:11px;
+margin-bottom:8px;
+}
+
+.card h2{
+font-size:15px;
+margin-bottom:8px;
+line-height:1.5;
+min-height:48px;
+}
+
+.old-price{
+font-size:12px;
+text-decoration:line-through;
+color:red;
+}
+
+.price{
+font-size:22px;
+font-weight:bold;
+color:#2563eb;
+margin:8px 0;
+}
+
+.delivery{
+font-size:12px;
+margin-bottom:10px;
+color:#475569;
+}
+
+.cart-btn{
+width:100%;
+padding:10px;
+border:none;
+background:#2563eb;
+color:white;
+font-weight:bold;
+border-radius:8px;
+margin-bottom:8px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.cart-btn:hover{
+background:#1d4ed8;
+}
+
+.order-link{
+display:block;
+width:100%;
+padding:10px;
+background:#f97316;
+color:white;
+font-weight:bold;
+border-radius:8px;
+text-align:center;
+text-decoration:none;
+transition:0.3s;
+}
+
+.order-link:hover{
+background:#ea580c;
+}
+
+/* FORM */
+
+.form{
+background:white;
+margin:15px;
+padding:18px;
+border-radius:14px;
+box-shadow:0 3px 10px rgba(0,0,0,.08);
+}
+
+.form h2{
+margin-bottom:15px;
+}
+
+input,
+textarea,
+select{
+width:100%;
+padding:12px;
+margin-top:10px;
+border-radius:8px;
+border:1px solid #cbd5e1;
+font-size:14px;
+outline:none;
+}
+
+input:focus,
+textarea:focus,
+select:focus{
+border-color:#2563eb;
+}
+
+.confirm-btn{
+width:100%;
+padding:12px;
+background:#16a34a;
+border:none;
+color:white;
+font-size:16px;
+font-weight:bold;
+border-radius:8px;
+margin-top:12px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.confirm-btn:hover{
+background:#15803d;
+}
+
+/* PAYMENT */
+
+.payment{
+background:white;
+margin:15px;
+padding:18px;
+border-radius:14px;
+box-shadow:0 3px 10px rgba(0,0,0,.08);
+}
+
+.payment p{
+margin-top:10px;
+}
+
+/* FOOTER */
+
+footer{
+background:#0f172a;
+color:white;
+text-align:center;
+padding:18px;
+margin-top:20px;
+font-size:14px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.hero{
+height:34vh;
+}
+
+.hero h1{
+font-size:28px;
+}
+
+.hero p{
+font-size:14px;
+}
+
+nav{
+display:none;
+}
+
+.title{
+font-size:24px;
+}
+
+.products{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+<div class="logo">
+Creator <span>Zone</span> BD
+</div>
+
+<nav>
+<a href="#">Home</a>
+<a href="#products">Products</a>
+<a href="#order">Order</a>
+</nav>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div>
+
+<h1>Bangladesh Creator Gear Shop</h1>
+
+<p>
+Professional Camera, Drone, Gimbal & Microphone Collection For Content Creators.
+</p>
+
+</div>
+
+</section>
+
+<!-- NOTICE -->
+
+<div class="notice">
+🚚 Delivery Charge ৳200 | Delivery Time 2-3 Days All Over Bangladesh
+</div>
+
+<!-- TITLE -->
+
+<h1 class="title" id="products">
+Featured Products
+</h1>
+
+<!-- PRODUCTS -->
+
+<section class="products">
+
+<!-- PRODUCT 1 -->
+
+<div class="card">
+
+<div class="product-slider">
+
+<img src="https://i.postimg.cc/kVJzgX80/61iwwxaxgfl.jpg" alt="DJI Mic Mini">
+
+<img src="https://i.postimg.cc/G83yfvk3/mic-mini-1-person-wireless-mic-system-1.webp" alt="DJI Mic Mini">
+
+</div>
+
+<div class="card-content">
+
+<div class="badge">DJI Warranty</div>
+
+<h2>DJI Mic Mini (1 TX + 1 RX)</h2>
+
+<p class="old-price">
+Original Price: ৳6800
+</p>
+
+<p class="price">
+৳6700
+</p>
+
+<p class="delivery">
+🚚 Delivery ৳200
+</p>
+
+<button class="cart-btn">
+Add To Cart
+</button>
+
+<a href="https://wa.me/8801749652453"
+class="order-link"
+target="_blank">
+
+WhatsApp Order
+
+</a>
+
+</div>
+</div>
+
+<!-- PRODUCT 2 -->
+
+<div class="card">
+
+<div class="product-slider">
+
+<img src="https://i.postimg.cc/0bJrNVnp/711242b3eed49d0906ca18ec23687f73-origin-copy.webp" alt="DJI Mic Case">
+
+<img src="https://i.postimg.cc/yJ0mtFkC/67546536534634653.webp" alt="DJI Mic Case">
+
+<img src="https://i.postimg.cc/v4FTx526/f41f4d9ce29658fe5babfa1c41d56a3a-origin.webp" alt="DJI Mic Case">
+
+</div>
+
+<div class="card-content">
+
+<div class="badge">DJI Warranty</div>
+
+<h2>DJI Mic Mini 2 Charging Case</h2>
+
+<p class="old-price">
+Original Price: ৳8500
+</p>
+
+<p class="price">
+৳7200
+</p>
+
+<p class="delivery">
+🚚 Delivery ৳200
+</p>
+
+<button class="cart-btn">
+Add To Cart
+</button>
+
+<a href="https://wa.me/8801749652453"
+class="order-link"
+target="_blank">
+
+WhatsApp Order
+
+</a>
+
+</div>
+</div>
+
+<!-- PRODUCT 3 -->
+
+<div class="card">
+
+<div class="product-slider">
+
+<img src="https://i.postimg.cc/SjSbP7DM/7d9695350be331d4945cdda7877c20e7-ultra.webp" alt="DJI Transmitter">
+
+<img src="https://i.postimg.cc/jCxY1QZ6/b4729827dab0198d28c5ce4e3d7c0ddc-ultra.webp" alt="DJI Transmitter">
+
+<img src="https://i.postimg.cc/qzKh5Tmd/61c3f6e1e835a6d1bc15a9e2cfaf8e24-ultra.webp" alt="DJI Transmitter">
+
+</div>
+
+<div class="card-content">
+
+<div class="badge">DJI Warranty</div>
+
+<h2>DJI Mic Mini Transmitter</h2>
+
+<p class="old-price">
+Original Price: ৳7500
+</p>
+
+<p class="price">
+৳3950
+</p>
+
+<p class="delivery">
+🚚 Delivery ৳200
+</p>
+
+<button class="cart-btn">
+Add To Cart
+</button>
+
+<a href="https://wa.me/8801749652453"
+class="order-link"
+target="_blank">
+
+WhatsApp Order
+
+</a>
+
+</div>
+</div>
+
+<!-- PRODUCT 4 -->
+
+<div class="card">
+
+<div class="product-slider">
+
+<img src="https://i.postimg.cc/4Kp6qznq/711242b3eed49d0906ca18ec23687f73-origincopy.webp" alt="DJI Combo">
+
+<img src="https://i.postimg.cc/LqjtwznM/f2b9b651e57c9c6e1459f40e053f7f24-origin.webp" alt="DJI Combo">
+
+<img src="https://i.postimg.cc/94ydKGr5/66c0c0fbfd495f3b297ebc5ed2d72466-ultra.webp" alt="DJI Combo">
+
+</div>
+
+<div class="card-content">
+
+<div class="badge">DJI Warranty</div>
+
+<h2>DJI Mic Mini 2 Dual Microphone Combo</h2>
+
+<p class="old-price">
+Original Price: ৳12500
+</p>
+
+<p class="price">
+৳10290
+</p>
+
+<p class="delivery">
+🚚 Delivery ৳200
+</p>
+
+<button class="cart-btn">
+Add To Cart
+</button>
+
+<a href="https://wa.me/8801749652453"
+class="order-link"
+target="_blank">
+
+WhatsApp Order
+
+</a>
+
+</div>
+</div>
+<!-- HOLLYLAND LARK A1 -->
+
+<div class="card">
+
+<div class="product-slider">
+
+<img src="https://i.postimg.cc/ft9RFW8b/p1mciyzz4c2fchcdeci61cc6sulcpm0qncjicoff.jpg" alt="Hollyland Lark A1">
+
+<img src="https://i.postimg.cc/5YC2G9sw/nlf3np4gpnwms26rgunkrv6iyhva2phynnd1pgu5.jpg" alt="Hollyland Lark A1">
+
+</div>
+
+<div class="card-content">
+
+<div class="badge">
+HOLLYLAND Official
+</div>
+
+<h2>
+Hollyland LARK A1 Duo 2-Person Wireless Microphone System
+</h2>
+
+<p class="old-price">
+Original Price: ৳7500
+</p>
+
+<p class="price">
+৳5899
+</p>
+
+<p class="delivery">
+🚚 Delivery Charge ৳200
+</p>
+
+<button class="cart-btn">
+Add To Cart
+</button>
+
+<a href="https://wa.me/8801749652453"
+class="order-link"
+target="_blank">
+
+WhatsApp Order
+
+</a>
+
+</div>
+</div>
+
+<!-- DJI OSMO ACTION 6 -->
+
+<div class="card">
+
+<div class="product-slider">
+
+<img src="https://i.postimg.cc/mc32YZ26/7860c1e23d8749a1f56c5ac165117b82-origin.webp" alt="DJI Osmo Action 6">
+
+<img src="https://i.postimg.cc/p9QXfVLM/e2ba4e197d3fdfcc6ea27ea442f550e2-origin.webp" alt="DJI Osmo Action 6">
+
+<img src="https://i.postimg.cc/kVNXQMgr/36d68b005c6b541403e626bc0d482d34-origin.webp" alt="DJI Osmo Action 6">
+
+<img src="https://i.postimg.cc/Lqk6t48K/dfa3b86ecc1451b933a1854331a9e384-origin.webp" alt="DJI Osmo Action 6">
+
+</div>
+
+<div class="card-content">
+
+<div class="badge">
+DJI Warranty
+</div>
+
+<h2>
+DJI Osmo Action 6 Adventure Combo
+</h2>
+
+<p class="old-price">
+Original Price: ৳59000
+</p>
+
+<p class="price">
+৳55190
+</p>
+
+<p class="delivery">
+🚚 Delivery ৳200
+</p>
+
+<button class="cart-btn">
+Add To Cart
+</button>
+
+<a href="https://wa.me/8801749652453"
+class="order-link"
+target="_blank">
+
+WhatsApp Order
+
+</a>
+
+</div>
+</div>
+
+<!-- DJI OSMO ACTION 4 -->
+
+<div class="card">
+
+<div class="product-slider">
+
+<img src="https://i.postimg.cc/7fdK706c/89129069-xxl-a8.avif" alt="DJI Osmo Action 4">
+
+<img src="https://i.postimg.cc/PP9SZYJj/Osmo-Action-4-4K120fps-Camera-Standard-Combo-2.webp" alt="DJI Osmo Action 4">
+
+<img src="https://i.postimg.cc/nCg37Bzy/dji-osmo-action-4-standard-71691068082.webp" alt="DJI Osmo Action 4">
+
+</div>
+
+<div class="card-content">
+
+<div class="badge">
+DJI Warranty
+</div>
+
+<h2>
+DJI Osmo Action 4 Standard
+</h2>
+
+<p class="old-price">
+Original Price: ৳35000
+</p>
+
+<p class="price">
+৳29000
+</p>
+
+<p class="delivery">
+🚚 Delivery ৳200
+</p>
+
+<button class="cart-btn">
+Add To Cart
+</button>
+
+<a href="https://wa.me/8801749652453"
+class="order-link"
+target="_blank">
+
+WhatsApp Order
+
+</a>
+
+</div>
+</div>
+
+<!-- DJI OSMO ACTION 5 -->
+
+<div class="card">
+
+<div class="product-slider">
+
+<img src="https://i.postimg.cc/9rwhn1Cb/1-b8985ee5-c405-4bf7-a3f6-9804b74be3fb.avif" alt="DJI Osmo Action 5">
+
+<img src="https://i.postimg.cc/F7k4BGNx/dji-osmo-action-5-pro-adventure-combo.jpg" alt="DJI Osmo Action 5">
+
+<img src="https://i.postimg.cc/9DxYwPqF/Case-06-copy.webp" alt="DJI Osmo Action 5">
+
+</div>
+
+<div class="card-content">
+
+<div class="badge">
+DJI Warranty
+</div>
+
+<h2>
+DJI Osmo Action 5 Pro
+</h2>
+
+<p class="old-price">
+Original Price: ৳42000
+</p>
+
+<p class="price">
+৳40000
+</p>
+
+<p class="delivery">
+🚚 Delivery ৳200
+</p>
+
+<button class="cart-btn">
+Add To Cart
+</button>
+
+<a href="https://wa.me/8801749652453"
+class="order-link"
+target="_blank">
+
+WhatsApp Order
+
+</a>
+
+</div>
+</div>
+
+<!-- DJI NEO -->
+
+<div class="card">
+
+<div class="product-slider">
+
+<img src="https://i.postimg.cc/GBgRff8x/PRODUCT-THUMB-NEO-03-v1-1.jpg" alt="DJI Neo">
+
+<img src="https://i.postimg.cc/7Ct4RRGm/PRODUCT-THUMB-NEO-05-v1-1.jpg" alt="DJI Neo">
+
+<img src="https://i.postimg.cc/94g2kkR1/PRODUCT-THUMB-NEO-06-v1.jpg" alt="DJI Neo">
+
+</div>
+
+<div class="card-content">
+
+<div class="badge">
+DJI Warranty
+</div>
+
+<h2>
+DJI Neo Standard
+</h2>
+
+<p class="old-price">
+Original Price: ৳35000
+</p>
+
+<p class="price">
+৳21190
+</p>
+
+<p class="delivery">
+🚚 Delivery ৳200
+</p>
+
+<button class="cart-btn">
+Add To Cart
+</button>
+
+<a href="https://wa.me/8801749652453"
+class="order-link"
+target="_blank">
+
+WhatsApp Order
+
+</a>
+
+</div>
+</div>
+
+<!-- SONY CAMERA -->
+
+<div class="card">
+
+<div class="product-slider">
+
+<img src="https://i.postimg.cc/JDjTXDLq/zv-e10-ii-02-500x500-1.webp" alt="Sony ZV-E10 II">
+
+<img src="https://i.postimg.cc/VrX7tr8K/zv-e10-ii-03-500x500-1.webp" alt="Sony ZV-E10 II">
+
+<img src="https://i.postimg.cc/342LG4Tf/zv-e10-ii-04-500x500-1.webp" alt="Sony ZV-E10 II">
+
+<img src="https://i.postimg.cc/TLnkbL6C/zv-e10-ii-05-500x500-1.webp" alt="Sony ZV-E10 II">
+
+<img src="https://i.postimg.cc/bD16nDhB/zv-e10-ii-06-500x500-1.webp" alt="Sony ZV-E10 II">
+
+</div>
+
+<div class="card-content">
+
+<div class="badge">
+Sony Warranty
+</div>
+
+<h2>
+Sony ZV-E10 II Camera
+</h2>
+
+<p class="old-price">
+Original Price: ৳120000
+</p>
+
+<p class="price">
+৳115990
+</p>
+
+<p class="delivery">
+🚚 Delivery ৳200
+</p>
+
+<button class="cart-btn">
+Add To Cart
+</button>
+
+<a href="https://wa.me/8801749652453"
+class="order-link"
+target="_blank">
+
+WhatsApp Order
+
+</a>
+
+</div>
+</div>
+<!-- DJI OSMO POCKET 3 STANDARD -->
+
+<div class="card">
+
+<div class="product-slider">
+
+<img src="https://i.postimg.cc/w7cbjb5F/pokect3c.png" alt="DJI Pocket 3">
+
+<img src="https://i.postimg.cc/JGcdzdcC/eng-pl-DJI-Osmo-Pocket-3-Standard-Combo-28574-6.webp" alt="DJI Pocket 3">
+
+<img src="https://i.postimg.cc/8jBnzndq/p0cket-3d.webp" alt="DJI Pocket 3">
+
+<img src="https://i.postimg.cc/CzH6x6CX/DJI-Osmo-Pocket-3-Handheld-Camera-Standard-Pack-1.jpg" alt="DJI Pocket 3">
+
+</div>
+
+<div class="card-content">
+
+<div class="badge">
+DJI Warranty
+</div>
+
+<h2>
+DJI Osmo Pocket 3 Standard
+</h2>
+
+<p class="old-price">
+Original: ৳55,100
+</p>
+
+<p class="price">
+৳45,199
+</p>
+
+<p class="delivery">
+🚚 Delivery Charge ৳200
+</p>
+
+<button class="cart-btn">
+Add To Cart
+</button>
+
+<a href="https://wa.me/8801749652453"
+class="order-link"
+target="_blank">
+
+WhatsApp Order
+
+</a>
+
+</div>
+</div>
+
+<!-- DJI OSMO POCKET 3 CREATOR COMBO -->
+
+<div class="card">
+
+<div class="product-slider">
+
+<img src="https://i.postimg.cc/bZfbzM7h/9c1660fba056e372229e96508bd5c0cb-ultra.jpg" alt="DJI Pocket 3 Creator Combo">
+
+<img src="https://i.postimg.cc/68VZTcKn/59c5c640c094468dfecb943548095863-ultra.jpg" alt="DJI Pocket 3 Creator Combo">
+
+<img src="https://i.postimg.cc/w7cbjb5F/pokect3c.png" alt="DJI Pocket 3 Creator Combo">
+
+</div>
+
+<div class="card-content">
+
+<div class="badge">
+DJI Warranty
+</div>
+
+<h2>
+DJI Osmo Pocket 3 Creator Combo
+</h2>
+
+<p class="old-price">
+Original: ৳75,000
+</p>
+
+<p class="price">
+৳58,199
+</p>
+
+<p class="delivery">
+🚚 Delivery Charge ৳200
+</p>
+
+<button class="cart-btn">
+Add To Cart
+</button>
+
+<a href="https://wa.me/8801749652453"
+class="order-link"
+target="_blank">
+
+WhatsApp Order
+
+</a>
+
+</div>
+</div>
+
+<!-- SONY A6700 -->
+
+<div class="card">
+
+<div class="product-slider">
+
+<img src="https://i.postimg.cc/rKFX7YPH/alpha-a6700-01-500x500-1.webp" alt="Sony A6700">
+
+<img src="https://i.postimg.cc/3dJ5zbqr/alpha-a6700-03-500x500-1.webp" alt="Sony A6700">
+
+<img src="https://i.postimg.cc/6y5JF1PW/sony-a67003.webp" alt="Sony A6700">
+
+</div>
+
+<div class="card-content">
+
+<div class="badge">
+1 Year Sony Official Warranty
+</div>
+
+<h2>
+Sony Alpha A6700 Mirrorless Camera (Body Only)
+</h2>
+
+<p class="old-price">
+Original: ৳1,62,990
+</p>
+
+<p class="price">
+৳1,43,990
+</p>
+
+<p style="margin-top:10px;color:#16a34a;font-weight:bold;">
+📌 1 Year Sony Official International Warranty
+</p>
+
+<button class="cart-btn">
+Add To Cart
+</button>
+
+<a href="https://wa.me/8801749652453"
+class="order-link"
+target="_blank">
+
+WhatsApp Order
+
+</a>
+
+</div>
+</div>
+
+<!-- SONY 7C -->
+
+<div class="card">
+
+<div class="product-slider">
+
+<img src="https://i.postimg.cc/CzH5stfJ/alpha-7c-02-500x500-1.webp" alt="Sony Alpha 7C">
+
+<img src="https://i.postimg.cc/SJ7Rf5z1/alpha-7c-04-500x500-1.webp" alt="Sony Alpha 7C">
+
+<img src="https://i.postimg.cc/LnB5371S/ILCE7CM2B-2.webp" alt="Sony Alpha 7C">
+
+</div>
+
+<div class="card-content">
+
+<div class="badge">
+1 Year Sony Official Warranty
+</div>
+
+<h2>
+Sony Alpha 7C Compact Mirrorless Full-frame Camera
+</h2>
+
+<p class="old-price">
+Original: ৳1,68,990
+</p>
+
+<p class="price">
+৳1,39,990
+</p>
+
+<p style="margin-top:10px;color:#16a34a;font-weight:bold;">
+📌 1 Year Sony Official International Warranty
+</p>
+
+<button class="cart-btn">
+Add To Cart
+</button>
+
+<a href="https://wa.me/8801749652453"
+class="order-link"
+target="_blank">
+
+WhatsApp Order
+
+</a>
+
+</div>
+</div>
+
+<!-- DJI RS 5 -->
+
+<div class="card">
+
+<div class="product-slider">
+
+<img src="https://i.postimg.cc/1fjmBQzs/8a1ad4bd735c838da520185b2731dc9a-origin.webp" alt="DJI RS5">
+
+<img src="https://i.postimg.cc/XrBVDzZb/f476b72cd92bd40cfe36ac144742bf91-origin.webp" alt="DJI RS5">
+
+<img src="https://i.postimg.cc/bZSzFBZ7/d1dc47cd61b320fe902b2e9a27f6bed2-origin.webp" alt="DJI RS5">
+
+</div>
+
+<div class="card-content">
+
+<div class="badge">
+1 Year DJI Warranty
+</div>
+
+<h2>
+DJI RS 5 Handheld Gimbal Stabiliser
+</h2>
+
+<p class="old-price">
+Original: ৳60,890
+</p>
+
+<p class="price">
+৳50,990
+</p>
+
+<p style="margin-top:10px;color:#16a34a;font-weight:bold;">
+📌 1 Year DJI Official Free Replacement Warranty
+</p>
+
+<button class="cart-btn">
+Add To Cart
+</button>
+
+<a href="https://wa.me/8801749652453"
+class="order-link"
+target="_blank">
+
+WhatsApp Order
+
+</a>
+
+</div>
+</div>
+
+<!-- DJI OSMO MOBILE 7 -->
+
+<div class="card">
+
+<div class="product-slider">
+
+<img src="https://i.postimg.cc/N2QM373H/61g-Qgu-BWa8L.jpg" alt="DJI Osmo Mobile 7">
+
+<img src="https://i.postimg.cc/xJDqRStS/dji-osmo-mobile-7-gimbal-1768.jpg" alt="DJI Osmo Mobile 7">
+
+<img src="https://i.postimg.cc/hQKjkbkx/s-l1200-1-1.jpg" alt="DJI Osmo Mobile 7">
+
+</div>
+
+<div class="card-content">
+
+<div class="badge">
+1 Year DJI Warranty
+</div>
+
+<h2>
+DJI Osmo Mobile 7 Smartphone Gimbal
+</h2>
+
+<p class="old-price">
+Original: ৳8,600
+</p>
+
+<p class="price">
+৳7,700
+</p>
+
+<p style="margin-top:10px;color:#16a34a;font-weight:bold;">
+📌 1 Year DJI Official Free Replacement Warranty
+</p>
+
+<button class="cart-btn">
+Add To Cart
+</button>
+
+<a href="https://wa.me/8801749652453"
+class="order-link"
+target="_blank">
+
+WhatsApp Order
+
+</a>
+
+</div>
+</div>
+
+<!-- RODE NT USB MINI -->
+
+<div class="card">
+
+<div class="product-slider">
+
+<img src="https://i.postimg.cc/YLcnM8MK/1581441340-img-1316681.jpg" alt="RODE NT USB Mini">
+
+<img src="https://i.postimg.cc/y3qQsns1/1581441340-img-1316684.jpg" alt="RODE NT USB Mini">
+
+<img src="https://i.postimg.cc/T587fQf6/1581931817-img-1318472.jpg" alt="RODE NT USB Mini">
+
+</div>
+
+<div class="card-content">
+
+<div class="badge">
+RODE Official
+</div>
+
+<h2>
+RODE NT-USB Mini Studio-Quality USB Microphone
+</h2>
+
+<p class="old-price">
+Regular Price: ৳22500
+</p>
+
+<p class="price">
+৳21000
+</p>
+
+<p class="delivery">
+🚚 Delivery Charge ৳200
+</p>
+
+<button class="cart-btn">
+Add To Cart
+</button>
+
+<a href="https://wa.me/8801749652453"
+class="order-link"
+target="_blank">
+
+WhatsApp Order
+
+</a>
+
+</div>
+</div>
+
+<!-- HOLLYLAND LARK M2 -->
+
+<div class="card">
+
+<div class="product-slider">
+
+<img src="https://i.postimg.cc/B8JbjGZT/Hollyland-LARK-M2-Wireless-Lavalier-Mic-1.png" alt="Hollyland LARK M2">
+
+</div>
+
+<div class="card-content">
+
+<div class="badge">
+Hollyland Official
+</div>
+
+<h2>
+Hollyland LARK M2 Wireless Microphone System
+</h2>
+
+<p class="old-price">
+Regular Price: ৳14718
+</p>
+
+<p class="price">
+৳12999
+</p>
+
+<p class="delivery">
+🚚 Delivery Charge ৳200
+</p>
+
+<button class="cart-btn">
+Add To Cart
+</button>
+
+<a href="https://wa.me/8801749652453"
+class="order-link"
+target="_blank">
+
+WhatsApp Order
+
+</a>
+
+</div>
+</div>
+
+<!-- ORDER FORM -->
+
+<div class="form" id="order">
+
+<h2>
+Customer Order Form
+</h2>
+
+<form>
+
+<input type="text"
+placeholder="Full Name"
+required>
+
+<input type="tel"
+placeholder="Phone Number"
+required>
+
+<textarea
+placeholder="Full Address"
+required>
+</textarea>
+
+<select>
+
+<option>bKash</option>
+
+<option>Nagad</option>
+
+<option>Cash On Delivery</option>
+
+</select>
+
+<button type="submit"
+class="confirm-btn">
+
+Confirm Order
+
+</button>
+
+</form>
+
+</div>
+
+<!-- PAYMENT -->
+
+<div class="payment">
+
+<h2>
+Payment Methods
+</h2>
+
+<p>
+<b>bKash:</b> 01749652453
+</p>
+
+<p>
+<b>Nagad:</b> 01749652453
+</p>
+
+<p style="color:#16a34a;font-weight:bold;margin-top:15px;">
+
+✅ Customer order details will come to your Gmail
+
+</p>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
+© 2026 Creator Zone BD — All Rights Reserved
+
+</footer>
+
+</body>
+</html>
